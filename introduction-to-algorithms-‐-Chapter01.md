@@ -44,3 +44,18 @@ n | 8 lg n (base = 10)
 1.2-3 What is the smallest value of n such that an algorithm whose running time is $100n^2$ runs faster than an algorithm whose running time is $2^n$ on the same machine?
 
 不等式 $100n^2 < 2^n$，因此，當 $n$ 大於等於 15 時，執行時間為 $100n^2$ 的演算法就會比執行時間為 $2^n$ 的演算法運行得更快。
+
+1.1 For each function $f(n)$ and time $t$ in the following table, determine the largest size n of a problem that can be solved in time $t$, assuming that
+the algorithm to solve the problem takes $f(n)$ microseconds.
+
+1 second | 1 minute | 1 hour | 1 day | 1 month | 1 year | 1 century
+-- | -- | -- | -- | -- | -- | --
+$lg{n}$ | $2^{10}^{6}$ | 26×106 | 23.6×109 | 28.64×1010 | 22.59×1012 | 23.15×1013 | 23.15×1015
+$\sqrt{n}$ | 1012 | 3.6×1015 | 1.3×1019 | 7.46×1021 | 6.72×1024 | 9.95×1026 | 9.95×1030
+$n$ | 106 | 6×107 | 3.6×109 | 8.64×1010 | 2.59×1012 | 3.15×1013 | 3.15×1015
+$nlgn$ | 6.24×104 | 2.8×106 | 1.33×108 | 2.76×109 | 7.19×1010 | 7.98×1011 | 6.86×1013
+$n^2$ | 1000 | 7745 | 60000 | 293938 | 1609968 | 5615692 | 56156922
+$n^3$ | 100 | 391 | 1532 | 4420 | 13736 | 31593 | 146645
+$2^n$ | 19 | 25 | 31 | 36 | 41 | 44 | 51
+$n!$ | 9 | 11 | 12 | 13 | 15 | 16 | 17
+
