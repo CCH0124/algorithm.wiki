@@ -13,9 +13,9 @@ SUM-ARRAY(A, n)
 ```
 
 **Solution:** Initialization: Before the loop, sum=0 which is the sum of the first 0 elements of A(i=0).
-**Maintenance:** In each iteration of the loop, the value A[i] is added to the prior sum. Sum then
- consists of the sum of the values in the subarray of A[1:i]. Incrementing i thus preserves the loop
- invariant.
+
+**Maintenance:** In each iteration of the loop, the value A[i] is added to the prior sum. Sum then consists of the sum of the values in the subarray of A[1:i]. Incrementing i thus preserves the loop invariant.
+
 **Termination:** When i=n+1 the loop terminates. By the loop invariant we thus have the sum of
  A[1:n].
 
