@@ -12,7 +12,12 @@ SUM-ARRAY(A, n)
 4 return sum
 ```
 
-**Solution:** Initialization: 
+使用循環不變性時，必須證明三件事
+初始: 它在迴圈第一次迭代之前成立
+維持: 如果它在迴圈的第一次迭代之前成立，它在下一次迭代之前保持成立
+終止: 迴圈終止，且當它終止，不變性(通常與迴圈終止的原因一起)提供有用的屬性，來協助我們證明演算法是正確的
+
+**Initialization:** 
 - 在迴圈開始之前，變數 sum 被初始化為 0
 - 這符合我們的迴圈不變式，因為在第一輪迭代之前，還沒有任何元素被加到 sum 中 A(i=0)。
 
@@ -22,3 +27,16 @@ SUM-ARRAY(A, n)
 
 **Termination:** When i=n+1 the loop terminates. By the loop invariant we thus have the sum of A[1:n].
 - 當 $i=n+1$ 時，循環終止。根據循環不變式，我們得到了 $A[1:n]$ 的和。
+
+**2.1-3** Rewrite the INSERTION-SORT procedure to sort into monotonically decreasing instead of monotonically increasing order.
+
+```
+Insertion-Sort (A, n)
+for i = 2 to n
+  key = A[i]
+  j = i - 1
+  while j > 0 and A[j] < key
+    A[j+1] = A[j]
+    j = j - 1
+  A[j + 1] = key
+```
