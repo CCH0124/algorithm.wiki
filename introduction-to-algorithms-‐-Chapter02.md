@@ -12,10 +12,13 @@ SUM-ARRAY(A, n)
 4 return sum
 ```
 
-**Solution:** Initialization: Before the loop, sum=0 which is the sum of the first 0 elements of A(i=0).
+**Solution:** Initialization: 
+- 在迴圈開始之前，變數 sum 被初始化為 0
+- 這符合我們的迴圈不變式，因為在第一輪迭代之前，還沒有任何元素被加到 sum 中 A(i=0)。
 
 **Maintenance:** In each iteration of the loop, the value A[i] is added to the prior sum. Sum then consists of the sum of the values in the subarray of A[1:i]. Incrementing i thus preserves the loop invariant.
+- 假設在第 $i$ 次迭代開始時，迴圈不變式成立，也就是說 sum 包含了 $A[1:i]$ 子數組中的值之和組成
+- 在第 $i$ 次迭代中，sum 會加上 $A[i]$。這證明了迴圈不變式在第 $i+1$ 次迭代開始時仍然成立。
 
-**Termination:** When i=n+1 the loop terminates. By the loop invariant we thus have the sum of
- A[1:n].
-
+**Termination:** When i=n+1 the loop terminates. By the loop invariant we thus have the sum of A[1:n].
+- 當 $i=n+1$ 時，循環終止。根據循環不變式，我們得到了 $A[1:n]$ 的和。
