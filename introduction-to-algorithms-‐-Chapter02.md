@@ -41,3 +41,17 @@ for i = 2 to n
     j = j - 1
   A[j + 1] = key
 ```
+
+**2.1-4**  Consider the searching problem:
+
+Input: A sequence of n numbers $〈a_1, a_2, … , a_n〉$ stored in array $A[1 : n]$ and a value $x$.
+Output: An index $i$ such that $x$ equals $A[i]$ or the special value NIL if $x$ does not appear in $A$.
+
+Write pseudocode for linear search, which scans through the array from beginning to end, looking for x. Using a loop invariant, prove that your algorithm is correct. Make sure that your loop invariant fulfills the three necessary properties.
+
+```
+for i = i to A.lenght
+  if A[i] == x
+    return i
+return NIL
+```
