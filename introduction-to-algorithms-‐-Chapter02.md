@@ -64,3 +64,7 @@ return NIL
 **Termination:** 該迴圈有兩個終止條件
 - 遍歷至某個 $i$，且該 $A[i] == x$
 - 遍歷至最後一個 $i$，且該始終 $A[i] != x$ ，最後回傳 NIL
+
+**2.1-4** Consider the problem of adding two $n$-bit binary integers $a$ and $b$, stored in two $n$-element arrays $A[0 : n – 1]$ and $B[0 : n – 1]$, where each element is either 0 or 1, $a = \Sigma_{i=0}^{n-1} A[i] \cdot 2^{i}$, and $b = \Sigma_{i=0}^{n-1} B[i] \cdot 2^{i}$. The sum $c = a + b$ of the two integers should be stored in binary form in an $(n + 1)$-element array $C[0 : n]$, where $c = \Sigma_{i=0}^{n} C[i] \cdot 2^{i}$. Write a procedure
+ADD-BINARY-INTEGERS that takes as input arrays $A$ and $B$, along with the length n, and returns array C holding the sum.
+
