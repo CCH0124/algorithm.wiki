@@ -79,3 +79,19 @@ for i = n to 1
 C[1] = carry
 return C
 ```
+
+JAVA 實現如下
+
+```java
+    public static List<Integer> addBinary(List<Integer> A, List<Integer> B) {
+        var c = new LinkedList<Integer>();
+        int carry = 0;
+        for (int i = A.size(); i > 0; i--) {
+            int num = (A.get(i - 1) + B.get(i - 1) + carry)%2;
+            c.addFirst(num);
+            carry = (int)Math.floor((A.get(i - 1) + B.get(i - 1) + carry)/2);
+        }
+        c.addFirst(carry);
+        return c;
+    }
+```
