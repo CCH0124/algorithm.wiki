@@ -65,6 +65,17 @@ return NIL
 - 遍歷至某個 $i$，且該 $A[i] == x$
 - 遍歷至最後一個 $i$，且該始終 $A[i] != x$ ，最後回傳 NIL
 
-**2.1-4** Consider the problem of adding two $n$-bit binary integers $a$ and $b$, stored in two $n$-element arrays $A[0 : n – 1]$ and $B[0 : n – 1]$, where each element is either 0 or 1, $a = \Sigma_{i=0}^{n-1} A[i] \cdot 2^{i}$, and $b = \Sigma_{i=0}^{n-1} B[i] \cdot 2^{i}$. The sum $c = a + b$ of the two integers should be stored in binary form in an $(n + 1)$-element array $C[0 : n]$, where $c = \Sigma_{i=0}^{n} C[i] \cdot 2^{i}$. Write a procedure
+**2.1-5** Consider the problem of adding two $n$-bit binary integers $a$ and $b$, stored in two $n$-element arrays $A[0 : n – 1]$ and $B[0 : n – 1]$, where each element is either 0 or 1, $a = \Sigma_{i=0}^{n-1} A[i] \cdot 2^{i}$, and $b = \Sigma_{i=0}^{n-1} B[i] \cdot 2^{i}$. The sum $c = a + b$ of the two integers should be stored in binary form in an $(n + 1)$-element array $C[0 : n]$, where $c = \Sigma_{i=0}^{n} C[i] \cdot 2^{i}$. Write a procedure
 ADD-BINARY-INTEGERS that takes as input arrays $A$ and $B$, along with the length n, and returns array C holding the sum.
 
+```
+ADD-BINARY-INTEGERS (A,B, n)
+let C[n+1] be  new  array
+let carry be 0
+for i = n to 1
+  // 只有 0、1，且是二進位
+  C[i] = (A[i] + B[i] + carry) mod 2
+  carry = (A[i] + B[i] + carry) div 2 // 取 floor
+C[1] = carry
+return C
+```
