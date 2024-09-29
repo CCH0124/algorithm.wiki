@@ -148,7 +148,7 @@ Line | Cost | Times
 6 | $c_6​$ | 0
 7 | $c_7$ | $n−1$
 
-$\Sigma_{i=1}^{n-1} n-1$ = $(n-1) + (n-2) + ... + 2 + 1 = \frac{n(n-1)}{2}$
+$\Sigma_{j=2}^{n-1} t_j$ = $(n-1) + (n-2) + ... + 2 + 1 = \frac{n(n-1)}{2}$
 
 **2.2-3**
 
@@ -163,3 +163,8 @@ return NIL
 ```
 
 平均而言，在陣列 A 中找到元素 $x$ 之前，大約會檢查一半的元素。而在最壞的情況下 $x$ 不存在於 A 陣列中，所有元素都需要檢查。運行時間都是 $n$，即 $\Theta({n})$。
+
+**2.2-4**
+
+>How can you modify any sorting algorithm to have a good best-case running time?
+
