@@ -106,13 +106,13 @@ $\Theta(n^3)$
 
 ```
 selection-Sort (A, n)
-for i = 1 to n - 1
-  min = i
-  for j = i + 1 to n
-    if A[j] < A[min] then
-       min = j
-    end
-  SWAP A[min] and A[i]
+1 for i = 1 to n - 1
+2  min = i
+3  for j = i + 1 to n
+4    if A[j] < A[min] then
+5       min = j
+6    end
+7  SWAP A[min] and A[i]
 ```
 
 Loop Invariant:
@@ -132,3 +132,34 @@ Best-case running time:
 Worst-case running time:
 
 同 Best-case。
+
+分析:
+
+計算偽代碼各行的成本和時間
+
+
+Line | Cost | Times
+-- | -- | --
+1 | $c_1$​ | $n$
+2 | $c_2​$ | $n−1$
+3 | $c_3​$ | $\sigma_{j=2}^{n} t_j$
+4 | $c_4​$ | $\sigma_{j=2}^{n} (t_j-1)$
+5 | $c_5​$ | $\sigma_{j=2}^{n} (t_j-1)$
+6 | $c_6​$ | 0
+7 | $c_7$ | $n−1$
+
+$\Sigma_{i=1}^{n-1} n-1$ = $(n-1) + (n-2) + ... + 2 + 1 = \frac{n(n-1)}{2}$
+
+**2.2-3**
+
+>Consider linear search again (see Exercise 2.1-4). How many elements of the input array need to be checked on the average, assuming that the element being searched for is equally likely to be any element in the array? How about in the worst case? Using $\Theta$-notation, give the averagecase and worst-case running times of linear search. Justify your answers.
+
+
+```
+for i = i to A.lenght
+  if A[i] == x
+    return i
+return NIL
+```
+
+平均而言，在陣列 A 中找到元素 $x$ 之前，大約會檢查一半的元素。而在最壞的情況下 $x$ 不存在於 A 陣列中，所有元素都需要檢查。運行時間都是 $n$，即 $\Theta({n})$。
