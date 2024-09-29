@@ -121,3 +121,14 @@ Loop Invariant:
 
 Reason for running only for the first n-1 elements:
 
+在第 $n-1$ 次迭代結束時，陣列中最大的元素會自動被放置在最後一個位置，因此不需要再進行第 $n$ 次迭代。
+
+Best-case running time:
+
+總次數是 $\Sigma_{i=1}^{n-1} n-1$ = $(n-1) + (n-2) + ... + 2 + 1$，等差數列級數為 $\frac{n(n-1)}{2}$。
+
+因此最好的複雜度是: $\Theta({n^2})$
+
+Worst-case running time:
+
+同 Best-case。
