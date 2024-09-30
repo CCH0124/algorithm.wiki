@@ -168,3 +168,31 @@ return NIL
 
 >How can you modify any sorting algorithm to have a good best-case running time?
 
+**2.3-1**
+
+> Using Figure 2.4 as a model, illustrate the operation of merge sort on an array initially containing the sequence 〈3, 41, 52, 26, 38, 57, 9, 49〉.
+
+```
+3, 41, 52, 26  38, 57, 9, 49
+3, 41  52, 26  38, 57  9, 49
+3  41  52  26  38  57  9 49
+3, 41  26, 52  38, 57  9, 49
+3, 26, 41, 52  9, 38, 49, 57
+3, 9, 26, 38, 41, 49, 52, 57
+```
+
+**2.3-2**
+
+> The test in line 1 of the MERGE-SORT procedure reads if $p \geq r$ rather than if $p \neq r$. If MERGE-SORT is called with `p > r`, then the subarray `A[p : r]` is empty. Argue that as long as the initial call of MERGE-SORT(A, 1, n) has `n >= 1`, the test `if p != r` suffices to ensure that no recursive call has `p > r`.
+
+```
+MERGE-SORT(A, p, r)
+ 1 if p ≥ r // zero or one element?
+ 2    return
+ 3 q = ⌊(p + r)/2⌋  // midpoint of A[p : r]
+ 4 MERGE-SORT(A, p, q)  // recursively sort A[p : q]
+ 5 MERGE-SORT(A, q + 1, r)  // recursively sort A[q + 1 : r]
+ 6 // Merge A[p : q] and A[q + 1 : r] into A[p : r].
+ 7 MERGE(A, p, q, r)
+```
+
