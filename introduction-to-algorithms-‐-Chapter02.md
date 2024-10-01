@@ -1,8 +1,10 @@
-**2.1-1** Using Figure 2.2 as a model, illustrate the operation of INSERTION SORT on an array initially containing the sequence 〈31, 41, 59, 26, 41, 58〉.
+**2.1-1** 
+> Using Figure 2.2 as a model, illustrate the operation of INSERTION SORT on an array initially containing the sequence 〈31, 41, 59, 26, 41, 58〉.
 
 ![](https://atekihcan.github.io/CLRS/assets/img/02/2.1-2_insertion_sort.jpg)
 
-**2.1-2** Consider the procedure SUM-ARRAY on the facing page. It computes the sum of the n numbers in array A[1 : n]. State a loop invariant for this procedure, and use its initialization, maintenance, and termination properties to show that the SUM-ARRAY procedure returns the sum of the numbers in A[1 : n].
+**2.1-2** 
+> Consider the procedure SUM-ARRAY on the facing page. It computes the sum of the n numbers in array A[1 : n]. State a loop invariant for this procedure, and use its initialization, maintenance, and termination properties to show that the SUM-ARRAY procedure returns the sum of the numbers in A[1 : n].
 
 ```
 SUM-ARRAY(A, n)
@@ -42,11 +44,11 @@ for i = 2 to n
   A[j + 1] = key
 ```
 
-**2.1-4**  Consider the searching problem:
+**2.1-4**  
 
+> Consider the searching problem:
 Input: A sequence of n numbers $〈a_1, a_2, … , a_n〉$ stored in array $A[1 : n]$ and a value $x$.
 Output: An index $i$ such that $x$ equals $A[i]$ or the special value NIL if $x$ does not appear in $A$.
-
 Write pseudocode for linear search, which scans through the array from beginning to end, looking for x. Using a loop invariant, prove that your algorithm is correct. Make sure that your loop invariant fulfills the three necessary properties.
 
 ```
@@ -65,7 +67,8 @@ return NIL
 - 遍歷至某個 $i$，且該 $A[i] == x$
 - 遍歷至最後一個 $i$，且該始終 $A[i] != x$ ，最後回傳 NIL
 
-**2.1-5** Consider the problem of adding two $n$-bit binary integers $a$ and $b$, stored in two $n$-element arrays $A[0 : n – 1]$ and $B[0 : n – 1]$, where each element is either 0 or 1, $a = \Sigma_{i=0}^{n-1} A[i] \cdot 2^{i}$, and $b = \Sigma_{i=0}^{n-1} B[i] \cdot 2^{i}$. The sum $c = a + b$ of the two integers should be stored in binary form in an $(n + 1)$-element array $C[0 : n]$, where $c = \Sigma_{i=0}^{n} C[i] \cdot 2^{i}$. Write a procedure
+**2.1-5** 
+> Consider the problem of adding two $n$-bit binary integers $a$ and $b$, stored in two $n$-element arrays $A[0 : n – 1]$ and $B[0 : n – 1]$, where each element is either 0 or 1, $a = \Sigma_{i=0}^{n-1} A[i] \cdot 2^{i}$, and $b = \Sigma_{i=0}^{n-1} B[i] \cdot 2^{i}$. The sum $c = a + b$ of the two integers should be stored in binary form in an $(n + 1)$-element array $C[0 : n]$, where $c = \Sigma_{i=0}^{n} C[i] \cdot 2^{i}$. Write a procedure
 ADD-BINARY-INTEGERS that takes as input arrays $A$ and $B$, along with the length n, and returns array C holding the sum.
 
 ```
@@ -211,3 +214,21 @@ MERGE-SORT(A, p, r)
 - 由於每次遞迴都會將子序列的長度減半，因此 `p` 和 `r` 的差值會越來越小，但始終保持 `p <= r`。
 
 綜上所述，只要初始呼叫時 `n >= 1`，條件 `if p != r` 就足以保證不會出現 `p > r` 的遞迴呼叫。這是因為這個條件能夠確保每次遞迴時，劃分的兩個子序列都不為空，並且遞迴過程會逐漸縮小子序列的範圍，直到最終達到終止條件。
+
+**2.3-3**
+> State a loop invariant for the `while` loop of lines 12–18 of the MERGE procedure. Show how to use it, along with the `while` loops of lines 20–23 and 24–27, to prove that the MERGE procedure is correct.
+
+Initialization:
+先證明循環不變性在第一次迭代之前成立。在開始迴圈時，`k = p`、`i = 0` 和 `j = 0`，。此時，還沒有元素被合併到 A 中，子數組 `A[p:k-1]`(`A[p:k-1]` 表示子數組的範圍，而在`while` 循環的每次迭代中，`k` 是目前正在填充的位置。所以 `A[p:k-1]` 表示已經填滿的部分，而 `A[k]` 是即將要填滿的元素。) 是空的。數組 $L[0:n_L-1]$和$R[0:n_R-1]$ 包含了所有待合併的元素。
+
+Maintenance:
+證明循環不變性在每次迭代時都能維持。每次迭代時，`L[i]` 和 `R[j]` 中較小的那個元素會被複製到 `A[k]` 中，隨後對應的索引 `i` 或 `j` 會遞增。 `k` 也會遞增，確保 `A[p:k-1]` 總是包含來自 `L` 和 `R` 的 `k-p` 個最小元素，且依序排列。不變式在每次迭代後都成立。
+
+Termination:
+
+當 `L` 或 `R` 中的某一個陣列的所有元素都合併到 `A` 中時，循環終止。此時，`A[p:k-1]` 包含了從 `L` 和 `R` 合併的 `k-p` 個最小元素，且這些元素是有序的。剩餘未合併的元素在另一個陣列 `L` 或 `R` 中，並且它們大於或等於 `A[p:k-1]` 中的所有元素。
+
+while $i < n_L$: 在第 12–18 行的循環結束後，如果 `L` 中仍有剩餘元素，即 $i < n_L$，則這些元素都比已經合併到 `A[p:k-1]` 中的元素大。第 20–23 行的 `while` 迴圈將 `L` 中剩餘的元素複製到 `A` 中。由於 `L` 本身是有序的，且這些剩餘元素大於 `A` 中的已合併元素，最終合併後的陣列仍將保持有序。
+
+while $j < n_R$ 如同 while $i < n_L$。
+
