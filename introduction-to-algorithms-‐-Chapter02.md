@@ -280,3 +280,50 @@ $T(2^{k+1}) = 2^{k+1}(k+1)$
 $T(2^{k+1}) = 2^{k+1} lg (2^{k+1})$
 
 這證明了遞迴關係對於 $n = 2^{k+1}$ 成立。
+
+**2.3-5**
+> You can also think of insertion sort as a recursive algorithm. In order to sort $A[1 : n]$, recursively sort the subarray $A[1 : n – 1]$ and then insert $A[n]$ into the sorted subarray $A[1 : n – 1]$. Write pseudocode for this recursive version of insertion sort. Give a recurrence for its worst-case running time.
+
+```
+Insertion-Sort(A, n)
+    if n > 1
+        Insertion-Sort(A, n-1)  // 遞迴地排序 A[1..n-1]
+        key = A[n]              // 將 A[n] 插入已排序的子數列 A[1..n-1]
+        i = n - 1
+        while i > 0 and A[i] > key
+            A[i + 1] = A[i]     // 將 A[i] 向右移動，為 key 騰出空間
+            i = i - 1
+        A[i + 1] = key          // 插入 key 到正確的位置
+```
+
+
+基礎情況：當 $n=1$ 時，數列已經排序好，遞迴到此為止。
+遞迴情況：若 $n > 1$，則首先遞迴排序子數列 $A[1:n−1]$，然後將第 $n$ 個元素 $A[n]$ 插入到子數列中的正確位置。
+
+Running Time Breakdown:
+1. Base Case (n = 1)
+
+$n = 1$，陣列表示已經排列。所以對大小為 1 的陣列進行排序的運行時間是恆定的，即 $T(1) = \Theta(1)$。
+
+2. Recursive Case: $n > 1$
+
+- 對 $A[1:n-1]$ 進行排序需要 $T(n-1)$ 的時間
+- 將 $A[n]$ 插入已排序的子陣列需要線性掃描 $A[1:n-1]$，這需要 $\Theta(n)$ 的時間
+
+因此，對大小為 $n$ 的數組進行排序的總運行時間 $T(n)$ 可以表達為：
+
+\\[T(n) = \left\{   
+  \begin{array}{lr}    
+    \Theta(1) & if n = 1\\     
+     T(n-1) + \Theta(1) & if n > 1   
+  \end{array} 
+\right. 
+\\]
+
+透過展開遞迴關係，得到:
+
+$T(n) = T(n-1) + \Theta(n) = T(n-2)+\Theta(n-1) + \Theta(n) = ... = \Theta(1) + \Sigma_{i=2}^{n} \Theta(i)$
+
+$\Sigma_{i=2}^{n} \Theta(i)$ 是一個等差級數，結果是 $\Theta(n^2)$。因此，總時間複雜度是 $T(n) = \Theta(n^2)$
+
+- [Ref](https://atekihcan.github.io/CLRS/02/E02.03-04/)
