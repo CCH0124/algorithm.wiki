@@ -366,3 +366,14 @@ Binary-Search (A,x,low,high)
 每次比較後，搜尋範圍會減少一半，搜尋範圍從 $n$ 減少至 $n/2$，接著減少至 $n/4$，然後 $n/8$，以此類推。
 - 查找過程最多要執行多少次比較呢？持續將範圍減半，直到範圍只剩下 1 個元素
 - 尋找需要執行的比較次數正好是能夠將 $n$ 除以 $2$ 直到剩下 1 個元素的次數。這個次數是 $lg_{2} n$，所以最壞情況下複雜度是 $O(lg n)$
+
+**2.3-7**
+> The while loop of lines 5–7 of the INSERTION-SORT procedure in Section 2.1 uses a linear search to scan (backward) through the sorted subarray $A[1 : j – 1]$. What if insertion sort used a binary search (see Exercise 2.3-6) instead of a linear search? Would that improve the overall worst-case running time of insertion sort to $\Theta(n lg n)$?
+
+
+```
+5 while i>0 and A[i]>key
+6   A[i+1]=A[i]
+7   i=i−1
+```
+即便在插入排序中使用二分搜尋來找到正確的插入位置，也無法改善插入排序的最壞情況時間複雜度。插入排序的瓶頸在於每次插入操作中需要移動元素的時間，這需要 $O(j)$ 的時間。因此，插入排序的總時間複雜度仍然是 $O(n^2)$，無法降低到 $\Theta(n lg n)$。
