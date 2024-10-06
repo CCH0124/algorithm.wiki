@@ -327,3 +327,42 @@ $T(n) = T(n-1) + \Theta(n) = T(n-2)+\Theta(n-1) + \Theta(n) = ... = \Theta(1) + 
 $\Sigma_{i=2}^{n} \Theta(i)$ 是一個等差級數，結果是 $\Theta(n^2)$。因此，總時間複雜度是 $T(n) = \Theta(n^2)$
 
 - [Ref](https://atekihcan.github.io/CLRS/02/E02.03-04/)
+
+**2.3-6**
+> Referring back to the searching problem (see Exercise 2.1-4), observe that if the subarray being searched is already sorted, the searching algorithm can check the midpoint of the subarray against v and eliminate half of the subarray from further consideration. The binary search algorithm repeats this procedure, halving the size of the remaining portion of the subarray each time. Write pseudocode, either iterative or recursive, for binary search. Argue that the worst-case running time of binary search is $\Theta(lg n)$.
+
+iterative:
+
+```
+Binary-Search (A, x)
+low = A[1]
+high = A[A.length]
+while low <= high
+  mid = ⌊(low + high ) /2⌋
+  if x = mid 
+    return mid
+  elseif x  > A[mid]
+    low = mid + 1
+  else 
+    high = mid - 1
+return NIL
+```
+
+recursive:
+
+```
+Binary-Search (A,x,low,high)
+  if low > high # base case
+    return  NIL 
+  mid = ⌊(low+high)/2⌋
+  if x = A[mid]
+    return mid
+  elseif x > A[mid]
+    Binary-Search (A,x, mid + 1,high)
+  else 
+    Binary-Search (A,x, low, mid - 1)
+```
+
+每次比較後，搜尋範圍會減少一半，搜尋範圍從 $n$ 減少至 $n/2$，接著減少至 $n/4$，然後 $n/8$，以此類推。
+- 查找過程最多要執行多少次比較呢？持續將範圍減半，直到範圍只剩下 1 個元素
+- 尋找需要執行的比較次數正好是能夠將 $n$ 除以 $2$ 直到剩下 1 個元素的次數。這個次數是 $lg_{2} n$，所以最壞情況下複雜度是 $O(lg n)$
