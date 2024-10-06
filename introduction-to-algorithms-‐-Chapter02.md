@@ -381,3 +381,9 @@ Binary-Search (A,x,low,high)
 該迴圈有兩個目的:
 1. 線性搜索，用於掃描排序的子數組以找到鍵的正確位置。該搜索由後至前
 2. 將大於 key 的元素向末端移動，將 key 插入到正確的位置
+
+
+**2.3-8**
+
+>Describe an algorithm that, given a set $S$ of $n$ integers and another integer $x$, determines whether $S$ contains two elements that sum to exactly $x$. Your algorithm should take $\Theta(n lg n)$ time in the worst case.
+
