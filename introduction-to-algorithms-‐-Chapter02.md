@@ -387,3 +387,43 @@ Binary-Search (A,x,low,high)
 
 >Describe an algorithm that, given a set $S$ of $n$ integers and another integer $x$, determines whether $S$ contains two elements that sum to exactly $x$. Your algorithm should take $\Theta(n lg n)$ time in the worst case.
 
+以暴力破解方式，時間複雜度是 $\Theta(n^2)$
+
+```
+TWO-SUM(S, x)
+for i = 1 to S.length
+  for j = i + 1 to S.length
+     if S[i] + S[j] = x
+        return true
+return false
+```
+
+對於一個已經排序的陣列，當使用 binary-search 進行搜尋，其運行效率會是 $\Theta(lg n)$。對於此題目，使用合併排序(Merge sort) 進行排序時間複雜度會是$\Theta(n lg n)$，接著整合 binary search 進行搜尋，來驗證 $S$ 中是否存兩個元素相加後會等於 $x$ 的結果。
+
+```
+TWO-SUM(S, x)
+  MERGE-SORT(S, 1, S.length)
+  for i = 1 to S.length
+    index = BINARY-SEARCH(S,  i + 1, S.length - 1, x - S[i])
+    if index != -1
+      return true
+return false
+```
+
+```
+BINARY-SEARCH(S, left, right, x)
+while left <= right
+  mid = ⌊(left+ right) /2⌋
+  if x = mid 
+    return mid
+  elseif x  > A[mid]
+    left = mid + 1
+  else 
+    right = mid - 1
+return -1
+```
+1. 排序 $O(n lg n)$
+2. 搜尋
+- 一次二分搜尋需要 $O(lg n)$
+- 元素要被遍歷 $n$ 次，即 $S$ 這個陣列中的元素
+- 總時間會是 $n \times O(lg n) = O(n lg n)$
