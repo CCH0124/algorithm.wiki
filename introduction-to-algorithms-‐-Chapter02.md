@@ -427,3 +427,18 @@ return -1
 - 一次二分搜尋需要 $O(lg n)$
 - 元素要被遍歷 $n$ 次，即 $S$ 這個陣列中的元素
 - 總時間會是 $n \times O(lg n) = O(n lg n)$
+
+**2-1 Insertion sort on small arrays in merge sort**
+
+> Although merge sort runs in $\Theta(n lg n)$ worst-case time and insertion sort runs in $\Theta(n^2)$ worst-case time, the constant factors in insertion sort can make it faster in practice for small problem sizes on many machines. Thus it makes sense to coarsen the leaves of the recursion by using insertion sort within merge sort when subproblems become sufficiently small. Consider a modification to merge sort in which $\frac{n}{k}$ sublists of length $k$ are sorted using insertion sort and then merged using the standard merging mechanism, where k is a value to be determined.
+
+> a. Show that insertion sort can sort the $\frac{n}{k}$ sublists, each of length $k$, in $\Theta(nk)$ worst-case time.
+
+1. 每個子序列的長度為 $k$。
+2. 插入排序在最壞情況下需要 $\Theta(k^2)$ 時間來排序長度為 $k$ 的序列。
+3. 有 $\frac{n}{k}$ 個長度為 $k$ 的子序列，因此時間複雜度為 $\frac{n}{k} \cdot \Theta(k^2) = \Theta(nk)$
+
+> b. Show how to merge the sublists in $\Theta(n \log (\frac{n}{k}))$ worst-case time.
+
+合併排序用於合併這些 $\frac{n}{k}$ 個已排序的子序列。假設每個子序列都已經使用插入排序進行排序
+1. 合併 $\frac{n}{k}$ 個已排序的子序列，總共有 $n$ 個元素
