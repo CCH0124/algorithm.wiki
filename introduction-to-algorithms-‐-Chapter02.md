@@ -446,3 +446,26 @@ return -1
  - $n$ 個元素，合作操作需要進行 $\log(\frac{n}{k})$ 層次的合併
  - 每層的合併操作需要 $\Theta(n)$ 的時間
 3. 因此，合併的時間複雜度為 $\Theta(n \log (\frac{n}{k}))$
+
+> c. Given that the modified algorithm runs in $\Theta(nk + n lg(n/k))$ worstcase time, what is the largest value of k as a function of $n$ for which the modified algorithm has the same running time as standard merge sort, in terms of $\Theta$-notation?
+
+修改後的合併排序的總時間複雜度為： $\Theta(nk + n lg(n/k))$ 
+
+為了使其保持與標準合併排序相同的時間複雜度 $\Theta(n \log(n)))$，需要找到一個 $k$ 使得 $\Theta(nk + n \log(n/k)) = \Theta(n \log(n)))$ 
+
+1. 希望 $ nk <= n \log(n)$
+2. 共同除以 $n$，得到 $k <= \log(n)$
+
+分析 $\Theta(n \log(\frac{n}{k}))$
+
+1. 要保持 $\Theta(n \log (n))$ 要: $n \log(\frac{n}{k}) <= n \log(n)$
+2. 除以 $n$: $\log(\frac{n}{k}) <= \log(n) = \log(n) - \log(k) <= log(n)$
+3. 約掉 $\log(n)$ : $-log(k) <= 0$
+4. 因此 $k >= 1$
+
+在理論上，選擇 $k = \Theta(\log(n))$是最佳選擇。這使得合併排序的時間複雜度保持在 $\Theta(n log(n))$
+
+> d. How should you choose $k$ in practice?
+
+1. 根據實際測試數據：不同的硬體和編譯器優化可能導致不同的最佳 $k$ 值。通常，$k$ 的值在實際上會取 10 到 50 左右，具體數值可以通過實驗決定。
+2. 影響因素：硬體快取特性和 CPU 頻寬也會影響結果。因此，較小的 $k$ 通常更好，因為這樣的排序過程可完全利用插入排序的快取優勢。
