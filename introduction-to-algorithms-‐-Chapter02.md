@@ -469,3 +469,18 @@ return -1
 
 1. 根據實際測試數據：不同的硬體和編譯器優化可能導致不同的最佳 $k$ 值。通常，$k$ 的值在實際上會取 10 到 50 左右，具體數值可以通過實驗決定。
 2. 影響因素：硬體快取特性和 CPU 頻寬也會影響結果。因此，較小的 $k$ 通常更好，因為這樣的排序過程可完全利用插入排序的快取優勢。
+
+2-2 Correctness of bubblesort
+
+Bubblesort is a popular, but inefficient, sorting algorithm. It works by repeatedly swapping adjacent elements that are out of order. The  procedure BUBBLESORT sorts array $A[1 : n]$.
+
+```
+BUBBLESORT(A, n)
+ 1 for i = 1 to n – 1
+ 2  for j = n downto i + 1
+ 3     if A[j] < A[j – 1]
+ 4        exchange A[j] with A[j – 1]
+```
+
+
+
