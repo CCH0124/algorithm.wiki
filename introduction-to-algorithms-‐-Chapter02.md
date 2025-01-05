@@ -573,11 +573,32 @@ $\sum^{n}_{i=0}i = \frac{n(n+1)}{2}$
 - HORNER 的運行時間是 $O(n)$，因為它只需要 $n+1$ 次基本操作。
 - 原始算法的運行時間是 $O(n^2)$。HORNER 的性能明顯優於原始算法，特別是當 $n$ 很大時。
 
-> c. Consider the following loop invariant for the procedure HORNER: At the start of each iteration of the for loop of lines 2–3, $p = \sum^{n-(i+1)}_{k=0} A[k+i+1] \cdot x^k$
+> c. Consider the following loop invariant for the procedure HORNER: At the start of each iteration of the for loop of lines 2–3, $p = \sum^{n-(i+1)}_{k=0} A[k+i+1] \cdot x^k$ Interpret a summation with no terms as equaling 0. Following the structure of the loop-invariant proof presented in this chapter, use this loop invariant to show that, at termination, $p = \sum^{n}_{k=0}A[k] \cdot x^k$
 
 
 Initialization:
 
+在迴圈開始前，$i=n$，此時 $p=0$。依據不變式公式，當 $i=n$ 時，沒有項計算，因此 $p=0$ 是正確的。
+
 Maintenance:
 
+在每次迭代中，HORNER 更新 $p$ 的公式為：$p = \sum^{n-(i+1)}_{k=0} A[k+i+1] \cdot x^k$
+
+更新後的新值變為：
+
+$p = A[i] + x \cdot (\sum^{n-(i+1)}_{k=0} A[k+i+1] \cdot x^k)$
+
+這可以展開為：
+
+$p = A[i] + \sum^{n-1}_{k=1} A[k+i] \cdot x^k$
+
+因此，不變式在每次迭代後仍然成立。
+
+
 Termination:
+
+當迴圈終止時，`i=−1`。根據不變式公式，$p$ 的值將是：
+
+$p = \sum^{n}_{k=0}A[k] \cdot x^k$
+
+這正是多項式 $P(x)$ 的值。因此，HORNER 正確地計算了多項式值。
