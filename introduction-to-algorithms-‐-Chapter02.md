@@ -529,3 +529,55 @@ Termination:
 - 總迭代次數為： $\sum^{n-1}_{i=1}(n-i) = \frac{n(n-1)}{2}$。因此，最壞情況時間複雜度為 $O(n^2)$。
 
 INSERTION-SORT 的最壞情況時間複雜度也是 $O(n^2)$，同樣發生在輸入陣列為反序時。不過，在幾乎已排序的情況下，INSERTION-SORT 效率更高，因為它透過`移動`元素來減少交換次數，而 BUBBLESORT 會頻繁`交換`相鄰元素，導致效率較低。
+
+**2-3 Horner 法則的正確性**
+
+You are given the coefficents $a_0, a_1, a_2, ..., a_n$ of a polynomial $P(x) = \sum^{n}_{k=0} a_k x^k = a_0 + a_1x + a_2x^2 + ... + a_{n-1}x^{n-1} + a_nx^n$  and you want to evaluate this polynomial for a given value of x. Horner’s rule says to evaluate the polynomial according to this parenthesization: $ P(x) = a_0 + x(a_1 + x(a_2 + ... + x(a_{n-1}+xa_n)...))$
+
+The procedure HORNER implements Horner’s rule to evaluate $P(x)$, given the coefficients $a_0, a_1, a_2,... , a_n$ in an array $A[0 : n]$ and the value
+of $x$.
+
+```
+ HORNER(A, n, x)
+ 1 p = 0
+ 2 for i = n downto 0
+ 3    p = A[i] + x · p
+ 4 return p
+```
+
+> a. In terms of $Θ$-notation, what is the running time of this procedure?
+
+在 HORNER 中，迴圈從 $i=n$ 運行到 $i=0$，總共執行 $n+1$ 次迭代。在每次迭代中，有一個乘法和一個加法操作。因此，該程式的運行時間是 $O(n)$。
+
+> b. Write pseudocode to implement the naive polynomial-evaluation algorithm that computes each term of the polynomial from scratch. What is the running time of this algorithm? How does it compare with HORNER?
+
+```
+NAIVE_POLYNOMIAL_EVALUATION(A, n, x)
+1: p = 0
+2: for i = 0 to n
+3:     term = A[i]
+4:     for j = 1 to i
+5:         term = term * x
+6:     p = p + term
+7: return p
+```
+
+在此算法中，外層迴圈從 $i=0$ 到 $i=n$，內層迴圈從 $j=1$ 到 $j=i$。因此，執行的操作次數為：
+
+$\sum^{n}_{i=0}i = \frac{n(n+1)}{2}$
+
+著運行時間是 $O(n^2)$
+
+與 HORNER 的比較：
+
+- HORNER 的運行時間是 $O(n)$，因為它只需要 $n+1$ 次基本操作。
+- 原始算法的運行時間是 $O(n^2)$。HORNER 的性能明顯優於原始算法，特別是當 $n$ 很大時。
+
+> c. Consider the following loop invariant for the procedure HORNER: At the start of each iteration of the for loop of lines 2–3, $p = \sum^{n-(i+1)}_{k=0} A[k+i+1] \cdot x^k$
+
+
+Initialization:
+
+Maintenance:
+
+Termination:
