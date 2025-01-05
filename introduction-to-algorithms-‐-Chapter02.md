@@ -602,3 +602,17 @@ Termination:
 $p = \sum^{n}_{k=0}A[k] \cdot x^k$
 
 這正是多項式 $P(x)$ 的值。因此，HORNER 正確地計算了多項式值。
+
+**2-4 逆序**
+
+Let $A[1 : n]$ be an array of n distinct numbers. If $i < j$ and $A[i] > A[j]$, then the pair `(i, j)` is called an inversion of `A`.
+
+> a. List the five inversions of the array 〈2, 3, 8, 6, 1〉.
+
+> b. What array with elements from the set {1, 2, … , n} has the most inversions? How many does it have?
+
+> c. What is the relationship between the running time of insertion sort and the number of inversions in the input array? Justify your answer.
+
+> d. Give an algorithm that determines the number of inversions in any  permutation on n elements in $Θ(n lg n)$ worst-case time. (Hint: Modify merge sort.)
+
+
