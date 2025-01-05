@@ -483,4 +483,49 @@ BUBBLESORT(A, n)
 ```
 
 
+> a. Let A' denote the array A after BUBBLESORT(A, n) is executed. To prove that $ A'[1] <= A'[2] <= A'[3] <= ... <= A'[n]$. In order to show that BUBBLESORT actually sorts, what else do you need to prove?
 
+循環不變性(loop invariant) 和正確性
+
+> The next two parts prove inequality (2.5).
+>  b. State precisely a loop invariant for the **for loop** in lines 2–4, and prove that this loop invariant holds. Your proof should use the structure of the loop-invariant proof presented in this chapter.
+
+在每次 for 迴圈的迭代開始時，子陣列 $A[j...n]$ 包含原本在 $A[j...n]$ 中的元素，但順序可能有所不同，且其中的第一個元素是這些元素中最小的。
+
+Initialization:
+
+在內層迴圈的第一次迭代前，$j=n$。此時，子陣列中最大的元素可能尚未移動，但透過第 3 行的比較與交換，確保 $A[j] >= A[j−1]$。初始 $A[n]$ 是子數組的最小元素。
+
+Maintenance: 
+
+在內層迴圈的每次迭代中，相鄰的元素進行比較 $A[j]$ 和 $A[j−1]$，若 $A[j−1]$ 大於 $A[j]$ 則交換。這確保當前未排序的最大元素逐步移動到子陣列的末尾。
+
+Termination: 
+
+當 `j=i+1` 時，內層迴圈結束，子陣列 `A[i]` 到 `A[n]` 中的最大值已經被「冒泡」到 `A[n]` 的位置。
+
+
+> c. Using the termination condition of the loop invariant proved in part (b), state a loop invariant for the for loop in lines 1–4 that allows you to prove inequality (2.5). Your proof should use the structure of the loop-invariant proof presented in this chapter.
+
+在每次外層迴圈開始時，子陣列 `A[1]` 到 `A[i−1]` 是已排序的，且它們包含了原始陣列中最小的 `i−1` 個元素。
+
+Initialization:
+
+起初，子陣列 A[1…i−1] 是空的，顯然這是子陣列中最小的元素，且排序。
+
+Maintenance: 
+
+從第 (b) 部分可知，內層迴圈執行完後，$A[i]$ 將是子陣列 $A[i...n]$ 中的最小元素。在外層迴圈的開始，$A[1…i−1]$ 包含所有小於 $A[i…n]$ 的元素，並且這些元素是排序的。因此，在外層迴圈執行完後，子陣列 $A[1…i]$ 將包含所有小於 $A[i+1…n]$ 的元素，並且這些元素是排序的。簡而言之，在外層迴圈的每次迭代結束時，內層迴圈確保未排序部分的最大值被移動到正確的位置，並縮小未排序的子陣列範圍。
+
+Termination: 
+
+當 `i=A.length` 時，迴圈終止。此時，整個陣列 $A[1...n]$ 包含所有元素，並且它們是排序的。
+
+> What is the worst-case running time of BUBBLESORT? How does it compare with the running time of INSERTION-SORT?
+
+最壞情況出現在輸入陣列是反序時，需要進行最大次數的比較與交換。
+
+- 內層迴圈在每次外層迭代中執行 $n−i$ 次。
+- 總迭代次數為： $\sum^{n-1}_{i=1}(n-i) = \frac{n(n-1)}{2}$。因此，最壞情況時間複雜度為 $O(n^2)$。
+
+INSERTION-SORT 的最壞情況時間複雜度也是 $O(n^2)$，同樣發生在輸入陣列為反序時。不過，在幾乎已排序的情況下，INSERTION-SORT 效率更高，因為它透過`移動`元素來減少交換次數，而 BUBBLESORT 會頻繁`交換`相鄰元素，導致效率較低。
