@@ -644,4 +644,46 @@ for i = 2 to n
 
 > d. Give an algorithm that determines the number of inversions in any  permutation on n elements in $Θ(n lg n)$ worst-case time. (Hint: Modify merge sort.)
 
+[geeksforgeeks | inversion-count-in-array-using-merge-sort](https://www.geeksforgeeks.org/inversion-count-in-array-using-merge-sort/)
+
+
+```java
+    public static int countInversions(int[] arr, int left, int right) {
+        if (left >= right) return 0;
+        int middle = (left + right) / 2;
+        var l = countInversions(arr, left, middle);
+        var r = countInversions(arr, middle + 1 , right);
+        return l + r + mergeCountInversions(arr, l, middle, right);
+
+    }
+
+    public static int mergeCountInversions(int[] arr, int left, int mid, int right) {
+        int l = mid - left + 1;
+        int r = right - mid;
+        int[] leftTemp = new int[l];
+        int[] rightTemp = new int[r];
+        for (int i = 0; i < l; i++) {
+            leftTemp[i] = arr[left + i];
+        }
+        for (int i = 0; i < r; i++) {
+            rightTemp[i] = arr[mid + 1 + i];
+        }
+        int i = 0;
+        int j = 0;
+        int inversions = 0;
+        int k = left;
+        while (i < l && j < r) {
+            if (leftTemp[i] <= rightTemp[j]) {
+                arr[k] = leftTemp[i];
+                i++;
+            } else {
+                arr[k] = rightTemp[j];
+                j++;
+                inversions = mid - i + 1;
+            }
+            k++;
+        }
+        return inversions;
+    }
+```
 
