@@ -609,9 +609,38 @@ Let $A[1 : n]$ be an array of n distinct numbers. If $i < j$ and $A[i] > A[j]$, 
 
 > a. List the five inversions of the array 〈2, 3, 8, 6, 1〉.
 
+- (1, 5)
+- (2, 5)
+- (3, 5)
+- (4, 5)
+- (3, 4)
+
 > b. What array with elements from the set {1, 2, … , n} has the most inversions? How many does it have?
 
+`{1, 2, … , n}` 這是元素。會有最多的逆序情況是完全逆序即 $n , n−1  ..., 2, 1$。這時，每個元素都比其右側的所有元素大。因此，總反序對數為： $\sum_{i=1}^{n-1} i = \frac {n(n-1)} {2}$
+
 > c. What is the relationship between the running time of insertion sort and the number of inversions in the input array? Justify your answer.
+
+```
+Insertion-Sort (A, n)
+for i = 2 to n
+  key = A[i]            // 取得當前元素
+  j = i - 1             // 從前一個元素開始比較
+  while j > 0 and A[j] > key  // 如果前面的元素比 key 大
+    A[j+1] = A[j]       // 將 A[j] 向右移動
+    j = j - 1           // 向前移動
+  A[j + 1] = key        // 插入 key
+```
+`while` 迴圈的運行次數等於 `key` 需要向左移動的次數，也就是 `key` 之前比它大的數量。 這些較大的數正是與 `key` 形成的反序對數量。
+
+插入排序的運行時間與反序對數量密切相關，因為：
+
+- 插入排序在排序時，每次遇到反序對時，必須進行一次交換。
+- 如果陣列已排序（即沒有反序），插入排序的時間為 $O(n)$。
+- 如果陣列是完全逆序（即最多反序），則插入排序的時間為 $O(n^2)$。
+- 一般情況下，插入排序的時間與反序對數量成正比，為 $O(n+k)$，其中 $k$ 是反序對的數量。
+
+因此，插入排序的最壞時間複雜度是 $O(n^2)$，而如果反序對較少，它可以更快。
 
 > d. Give an algorithm that determines the number of inversions in any  permutation on n elements in $Θ(n lg n)$ worst-case time. (Hint: Modify merge sort.)
 
