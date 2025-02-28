@@ -48,3 +48,42 @@ $\lfloor \frac{n}{3} \rfloor \times \lfloor \frac{n}{3} \rfloor = \Omega (n^2)$
 ##### 3.1-2
 
 > Using reasoning similar to what we used for insertion sort, analyze the running time of the selection sort algorithm from Exercise 2.2-2.
+
+經典選擇排序演算法，做法如下：
+
+1. 對每個位置 $i=1$ 到 $n−1$：
+- 在尚未排好序的那一段 $i$ 至 $n$ 中，找出最小值的位置
+- 與當前位置 $i$ 的元素交換
+
+2. 最後 $i = n$ 的元素，不用處理，因為那時整個陣列已排好序了
+
+虛擬碼如下:
+
+```
+selection-Sort (A, n)
+1 for i = 1 to n - 1
+2  min = i
+3  for j = i + 1 to n
+4    if A[j] < A[min] then
+5       min = j
+6    end
+7  SWAP A[min] and A[i]
+```
+
+1. 最外層迴圈，從 $i=1$ 到 $i = n−1$，總共執行了 $n−1$ 次迭代。
+2. 內層迴圈尋找最小值。
+
+對於第 $i$ 回合，需要在子陣列 $A[i...n]$ 搜尋最小值，需要比較的次數大約是 $(n−i)$ 次
+
+3. 總比較次數
+
+$(n-1)+(n-2)+(n-3)+...+1 = \frac{(n-1)(n)}{2} = O(n^2)$
+
+無論資料初始排列如何（最好、最壞的或平均情況），選擇排序在第 $i$ 回合都要檢視 $n−i$ 個元素，以找出最小值。選擇排序的比較次數在所有情況下皆為 $O(n^2)$。
+
+##### 3.1-3
+
+> Suppose that $\alpha$ is a fraction in the range $0 < \alpha < 1$ . Show how to generalize the lower-bound argument for insertion sort to consider an
+ input in which the $\alpha n$ largest values start in the first $\alpha n$ positions. What additional restriction do you need to put on $\alpha$ ? What value of $\alpha$ maximizes the number of times that the $\alpha n$ largest values must pass through each of the middle $(1 – 2\alpha)n$ array positions?
+
+若前 $\alpha n$ 是最大值，而最終要把它們排到後 $\alpha n$ 的位置，那麼它們必須穿過中間那一段長度為 $n-2(\alpha n) = (1 -2\alpha) n$ 的陣列位置。每搬動一次，就對應插入排序裡的一次內迴圈移動，累積下來的總搬移數就可證明 $\Omega (n^2)$ 的下界。
