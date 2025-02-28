@@ -99,3 +99,45 @@ $\alpha n \times (1-2\alpha)n = \alpha(1-2\alpha)n^2$。因為 $\alpha$ 和 $(1-
 $f(\alpha) = \alpha(1-2\alpha) = \alpha - 2\alpha^2$，微分後 $f'(\alpha) = 1 - 4\alpha$。
 
 當  $\alpha = 1/4$ 時 $f(\alpha)$ 為最大值，
+
+##### 3.2-1
+
+> Let $f(n)$ and $g(n)$ be the asympotically nonnegative functions. Using the basic definition of 
+$\theta$-notation, prove that max ${f(n),g(n)} = \theta(f(n)+g(n))$.
+
+$\theta(g(n)) = {f(n): 存在正的常數 c_1、c_2 與n_0，使得當 n >= n_0 時，0<= c_1g(n) <= f(n) <= c_2g(n) }$
+
+在本題中，會是 $ 0 <= c_1(f(n)+g(n)) <= max{f(n),g(n)} <= c_2(f(n)+g(n))$。
+
+1. 證明上界
+
+證明 $max{f(n),g(n)} <= c_2(f(n)+g(n))$
+
+推導，對任何非負函數 $f(n),g(n)$ 而言，下式必為真 $max{f(n), g(n)} <= f(n) + g(n)$
+
+因此，我們可以取 $c_2 = 1$，以及 $n_0 = 1$，或任意固定數，便有：
+
+$max{f(n), g(n)} <= 1 \dots (f(n) + g(n))$，也就是 $max{f(n), g(n)} <= O (f(n) + g(n))$
+
+2. 證明下界
+
+證明 $max{f(n),g(n)}>=c_1(f(n)+g(n))$
+
+同樣，對任何非負函數 $f(n),g(n)$ 而言，會有 $f(n)+g(n)<=2 max{f(n),g(n)}$，可得到
+
+$max{f(n),g(n)}>= \frac{1}{2} (f(n)+g(n))$
+
+我們可以令 $c_1 = \frac{1}{2}$，$n_0 = 1$，便能保證當 $n >= n_0$ 時: $max{f(n), g(n)} >= \frac{1}{2}(f(n)+g(n)<)$，即 $max{f(n),g(n)}= \Omega (f(n)+g(n))$
+
+3. 綜合以上
+
+$max{f(n),g(n)}= \theta (f(n)+g(n))$。因為我們找到了對應的常數  $c_1 = \frac{1}{2}$、$c_2=1$ 與合適的 $n_0$，滿足漸近上界和下界的要求。
+
+##### 3.2-2
+
+>Explain why the statement, "The running time of algorithm A is at least $O(n^2)$,"if meaningless.
+
+$O(g(n)) = {f(n): 存在正的常數 c 與 n_0，使得當 n>= n_0 時，0<=f(n)<=cg(n)}$
+
+$A = O(n^2)$，`at least` 誤用，「至少(at least)」暗示我們想描述的是下界，但 $O$ 是一個上界
+
