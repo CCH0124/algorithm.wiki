@@ -87,3 +87,15 @@ $(n-1)+(n-2)+(n-3)+...+1 = \frac{(n-1)(n)}{2} = O(n^2)$
  input in which the $\alpha n$ largest values start in the first $\alpha n$ positions. What additional restriction do you need to put on $\alpha$ ? What value of $\alpha$ maximizes the number of times that the $\alpha n$ largest values must pass through each of the middle $(1 – 2\alpha)n$ array positions?
 
 若前 $\alpha n$ 是最大值，而最終要把它們排到後 $\alpha n$ 的位置，那麼它們必須穿過中間那一段長度為 $n-2(\alpha n) = (1 -2\alpha) n$ 的陣列位置。每搬動一次，就對應插入排序裡的一次內迴圈移動，累積下來的總搬移數就可證明 $\Omega (n^2)$ 的下界。
+
+若要中間區段不至於長度為 0 或負數，必須保證 $1-2 \alpha \gt 0$，即 $\alpha < \frac{1}{2}$
+
+假設前 $\alpha n$ 放最大值，這些值最終要排到陣列後方 $\alpha n$ 的位置。中間有 $(1 - 2\alpha)n$ 個位置，每個最大值都必須經過這些位置。那總搬移次數至少可達
+
+$\alpha n \times (1-2\alpha)n = \alpha(1-2\alpha)n^2$。因為 $\alpha$ 和 $(1-2\alpha)$ 是常數階($\alpha < \frac{1}{2}$)，所以可得到 $\Omega (n^2)$
+
+若要 $\alpha n$ 最大值的搬移次數最極端，可以考慮要最大化 $\alpha (1-2\alpha)$。另
+
+$f(\alpha) = \alpha(1-2\alpha) = \alpha - 2\alpha^2$，微分後 $f'(\alpha) = 1 - 4\alpha$。
+
+當  $\alpha = 1/4$ 時 $f(\alpha)$ 為最大值，
