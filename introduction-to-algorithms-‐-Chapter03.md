@@ -157,6 +157,19 @@ $2^{2n} = (2^n)^2 = 4^n$，其比 $2^n$ 成長更快。
 
 $2^{2n} \le c \cdot 2^n$，$n \ge n_0$。兩邊同除 $2^n$ 得，$2^n \le c$。對大 $n$ 來說，$2^n$ 會無限增長，無法被 $c$ 常數壓住。因此，找不到 $c$ 與 $n_0$，無法滿足 $O(2^n)$
 
+##### 3.2-5
 
+> Prove that the running time of an algorithm is $\theta(g(n))$ if and only if its worst-case running time is $O(g(n))$ and its best-case running time is $\Omega(g(n))$
+
+
+$\theta(g(n)) = {f(n): 存在正的常數 c_1、c_2 與n_0，使得當 n >= n_0 時，0<= c_1g(n) <= f(n) <= c_2g(n) }$
+
+假設演算法的運行時間是 $T(n)$，且 $T(n) = \theta(g(n))$，然而 $0 \le c_1g(n) \le T(n) \le c_2g(n) $
+
+由於對  $n \ge n_0$ 成立，因此 $0 \le T(n) \le c_2g(n)$，$T(n) = O(g(n))$。 $T(n)$ 的上界是 $O(n)$，換句話說，演算法最壞的情況運行時間是 $O(n)$。
+
+同理 $0 \le c_1g(n) \le T(n)$，所以 $T(n) = \Omega(g(n))$。$T(n)$ 的下界是 $\Omega(g(n))$，換句話說，演算法最佳的情況運行時間是  $\Omega(n)$
+
+##### 
 
 
