@@ -170,6 +170,8 @@ $\theta(g(n)) = {f(n): 存在正的常數 c_1、c_2 與n_0，使得當 n >= n_0 
 
 同理 $0 \le c_1g(n) \le T(n)$，所以 $T(n) = \Omega(g(n))$。$T(n)$ 的下界是 $\Omega(g(n))$，換句話說，演算法最佳的情況運行時間是  $\Omega(n)$
 
-##### 
+##### 3.2-6
+
+>Prove that $o(g(n)) \bigcap \omega(g(n))$ is the empty set
 
 
