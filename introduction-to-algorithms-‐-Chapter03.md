@@ -105,22 +105,20 @@ $f(\alpha) = \alpha(1-2\alpha) = \alpha - 2\alpha^2$，微分後 $f'(\alpha) = 1
 > Let $f(n)$ and $g(n)$ be the asympotically nonnegative functions. Using the basic definition of 
 $\theta$-notation, prove that max ${f(n),g(n)} = \theta(f(n)+g(n))$.
 
-你好。身為資深演算法工程師，這道題目（習題 3.2-1）是理解演算法複雜度分析中「量級」概念的絕佳入門題。它直觀地告訴我們：當我們將兩個函數相加時，其總複雜度主要由「較大」的那個函數決定（在同一個量級內）。
-
-根據《演算法導論》第 3.2 節中 $\Theta$-notation 的形式化定義，我們需要證明存在正常數 $c_1, c_2$ 和 $n_0$，使得對於所有 $n \ge n_0$，以下不等式成立：
+第 3.2 節中 $\Theta$-notation 的形式化定義，我們需要證明存在正常數 $c_1, c_2$ 和 $n_0$，使得對於所有 $n \ge n_0$，以下不等式成立：
 
 $$0 \le c_1(f(n) + g(n)) \le \max\{f(n), g(n)\} \le c_2(f(n) + g(n))$$
 
 以下是嚴謹的證明步驟：
 
-### 1. 前置假設 (Assumptions)
+1. 前置假設 (Assumptions)
 
 題目給定 $f(n)$ 和 $g(n)$ 為**漸近非負函數 (asymptotically nonnegative functions)**。
 這意味著存在一個整數 $n_0$，使得對於所有 $n \ge n_0$，我們有：
 $$f(n) \ge 0 \quad \text{且} \quad g(n) \ge 0$$
 這是使用漸近符號定義的基礎前提。
 
-### 2. 證明上界 (Upper Bound) - 尋找 $c_2$
+2. 證明上界 (Upper Bound) - 尋找 $c_2$
 
 由於 $f(n)$ 和 $g(n)$ 皆為非負數，顯然任一函數的值都不會超過兩者之和：
 $$\max\{f(n), g(n)\} \le f(n) + g(n)$$
@@ -130,7 +128,7 @@ $$\max\{f(n), g(n)\} \le f(n) + g(n)$$
 不等式右半部成立：
 $$\max\{f(n), g(n)\} \le 1 \cdot (f(n) + g(n))$$
 
-### 3. 證明下界 (Lower Bound) - 尋找 $c_1$
+3. 證明下界 (Lower Bound) - 尋找 $c_1$
 
 我們知道 $f(n) \le \max\{f(n), g(n)\}$ 且 $g(n) \le \max\{f(n), g(n)\}$。
 將這兩個不等式相加，我們得到：
@@ -144,7 +142,7 @@ $$\frac{1}{2}(f(n) + g(n)) \le \max\{f(n), g(n)\}$$
 不等式左半部成立：
 $$\frac{1}{2}(f(n) + g(n)) \le \max\{f(n), g(n)\}$$
 
-### 4. 結論 (Conclusion)
+4. 結論 (Conclusion)
 
 綜合上述兩點，對於所有 $n \ge n_0$，我們建立了以下關係：
 $$0 \le \frac{1}{2}(f(n) + g(n)) \le \max\{f(n), g(n)\} \le 1(f(n) + g(n))$$
