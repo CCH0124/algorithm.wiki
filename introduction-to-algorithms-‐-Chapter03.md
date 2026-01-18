@@ -179,6 +179,67 @@ $2^{2n} = (2^n)^2 = 4^n$，其比 $2^n$ 成長更快。
 
 $2^{2n} \le c \cdot 2^n$，$n \ge n_0$。兩邊同除 $2^n$ 得，$2^n \le c$。對大 $n$ 來說，$2^n$ 會無限增長，無法被 $c$ 常數壓住。因此，找不到 $c$ 與 $n_0$，無法滿足 $O(2^n)$
 
+#### 3.2-4
+
+> Prove Theorem 3.1.
+
+它建立起了 $\Theta$（緊密邊界）、$O$（上界）與 $\Omega$（下界）三者之間的邏輯橋樑。
+
+在工程實務上，這個定理告訴我們：若要證明一個演算法的複雜度是 $\Theta(g(n))$，我們可以分別證明它的最差情況是 $O(g(n))$ 且最佳情況（或下界）是 $\Omega(g(n))$。如果這兩者收斂於同一個函數 $g(n)$，我們就得到了緊密邊界。
+
+以下是 **Theorem 3.1** 的完整證明。
+
+**證明目標：Theorem 3.1**
+
+對於任意兩個函數 $f(n)$ 與 $g(n)$，我們有 $f(n) = \Theta(g(n))$ **若且唯若 (if and only if)** $f(n) = O(g(n))$ 且 $f(n) = \Omega(g(n))$。
+
+** 第一部分：必要性證明 ($\Rightarrow$)**
+
+**假設：** $f(n) = \Theta(g(n))$
+**目標：** 證明 $f(n) = O(g(n))$ 且 $f(n) = \Omega(g(n))$
+
+1.  根據 $\Theta$-notation 的定義，若 $f(n) = \Theta(g(n))$，則存在正常數 $c_1, c_2$ 和 $n_0$，使得對所有 $n \ge n_0$：
+    $$0 \le c_1 g(n) \le f(n) \le c_2 g(n)$$
+
+2.  我們可以將上述不等式拆解為兩個部分：
+    *   **右半部：** $f(n) \le c_2 g(n)$ 對所有 $n \ge n_0$ 成立。
+        根據 $O$-notation 的定義，這直接意味著 **$f(n) = O(g(n))$**（這裡的 $c$ 即為 $c_2$）。
+    *   **左半部：** $0 \le c_1 g(n) \le f(n)$ 對所有 $n \ge n_0$ 成立。
+        根據 $\Omega$-notation 的定義，這直接意味著 **$f(n) = \Omega(g(n))$**（這裡的 $c$ 即為 $c_1$）。
+
+3.  **結論：** 若 $f(n) = \Theta(g(n))$，則必然同時滿足 $O$ 和 $\Omega$ 的條件。得證。
+
+**第二部分：充分性證明 ($\Leftarrow$)**
+
+**假設：** $f(n) = O(g(n))$ 且 $f(n) = \Omega(g(n))$
+**目標：** 證明 $f(n) = \Theta(g(n))$
+
+1.  根據 $f(n) = O(g(n))$ 的定義，存在正常數 $c_3$ 和整數 $n_1$，使得對所有 $n \ge n_1$：
+    $$0 \le f(n) \le c_3 g(n) \quad \dots \text{(式 1)}$$
+
+2.  根據 $f(n) = \Omega(g(n))$ 的定義，存在正常數 $c_4$ 和整數 $n_2$，使得對所有 $n \ge n_2$：
+    $$0 \le c_4 g(n) \le f(n) \quad \dots \text{(式 2)}$$
+
+3.  為了讓 (式 1) 和 (式 2) 同時成立，我們必須取 $n$ 的交集範圍。定義 $n_0 = \max(n_1, n_2)$。
+    當 $n \ge n_0$ 時，上述兩個不等式同時有效。
+
+4.  將兩個不等式合併，我們得到：
+    $$0 \le c_4 g(n) \le f(n) \le c_3 g(n)$$
+
+5.  這完全符合 $\Theta$-notation 的定義：存在正常數 $c_1 = c_4$，$c_2 = c_3$ 以及 $n_0$，使得不等式成立。
+
+6.  **結論：** 若同時滿足 $O$ 和 $\Omega$ 條件，則 $f(n) = \Theta(g(n))$。得證。
+
+**總結**
+綜合上述兩部分的證明，我們確認了 $f(n) = \Theta(g(n))$ 等價於 $f(n) \in O(g(n)) \cap \Omega(g(n))$。
+
+**實務觀點：**
+這個定理在分析像 **Insertion Sort（插入排序）** 這樣的演算法時非常有用：
+*   我們知道它在最差情況下是 $O(n^2)$。
+*   我們也證明了存在某種輸入（逆序排列）需要 $\Omega(n^2)$ 的時間。
+*   根據此定理，我們可以精確地說插入排序的**最差情況執行時間**是 $\Theta(n^2)$。
+
+
 ##### 3.2-5
 
 > Prove that the running time of an algorithm is $\theta(g(n))$ if and only if its worst-case running time is $O(g(n))$ and its best-case running time is $\Omega(g(n))$
