@@ -181,3 +181,107 @@
 *   **遞迴式中的用法：** $T(n) = 2T(n/2) + \Theta(n)$ 表示不僅忽略了低次項，也忽略了線性項前面的係數細節，讓我們專注於增長結構。
 
 總結來說，這套符號系統是我們溝通演算法效率的標準語言，它幫助我們過濾掉硬體細節和低次項的雜訊，專注於演算法本質的擴展性 (Scalability)。
+
+## Standard notations and common functions (標準符號與常用函數)
+
+### 1. 單調性 (Monotonicity)
+
+單調性描述函數隨輸入變大時的變化趨勢：
+*   **單調遞增 (Monotonically increasing):** 若 $m \le n$ 則 $f(m) \le f(n)$。
+*   **單調遞減 (Monotonically decreasing):** 若 $m \le n$ 則 $f(m) \ge f(n)$。
+*   **嚴格遞增 (Strictly increasing):** 若 $m < n$ 則 $f(m) < f(n)$。
+*   **嚴格遞減 (Strictly decreasing):** 若 $m < n$ 則 $f(m) > f(n)$。
+
+### 2. 地板與天花板函數 (Floors and Ceilings)
+
+這兩個函數用於處理整數與實數之間的轉換，在分析分治演算法（如 Merge Sort）時非常常見。
+
+*   **定義：**
+    *   **$\lfloor x \rfloor$ (Floor, 地板):** 小於或等於 $x$ 的最大整數。
+    *   **$\lceil x \rceil$ (Ceiling, 天花板):** 大於或等於 $x$ 的最小整數。
+*   **關鍵性質：**
+    *   $x - 1 < \lfloor x \rfloor \le x \le \lceil x \rceil < x + 1$。
+    *   對於任何整數 $n$，$\lfloor n/2 \rfloor + \lceil n/2 \rceil = n$。
+    *   **巢狀性質：** 對於任何整數 $a, b > 0$，$\lceil \lceil x/a \rceil / b \rceil = \lceil x/ab \rceil$（這在計算如 B-Tree 高度或堆疊層數時很有用）。
+
+### 3. 模運算 (Modular Arithmetic)
+
+模運算是數論演算法和雜湊表（Hash Tables）的基礎。
+
+*   **定義：** $a \mod n = a - n\lfloor a/n \rfloor$。結果與除數 $n$ 同號。
+*   **同餘 (Equivalence):** 若 $(a \mod n) = (b \mod n)$，則寫作 $a \equiv b \pmod n$。
+
+
+### 4. 多項式 (Polynomials)
+
+*   **定義：** $p(n) = \sum_{i=0}^d a_i n^i$，其中 $d$ 為次數 (degree)。
+*   **漸近行為：** 若 $a_d > 0$，則 $p(n) = \Theta(n^d)$。這意味著多項式的增長率由其**最高次項**決定。
+*   **多項式有界 (Polynomially bounded):** 若存在常數 $k$ 使得 $f(n) = O(n^k)$，則稱 $f(n)$ 為多項式有界的。
+
+### 5. 指數 (Exponentials)
+
+指數函數在分析窮舉搜索或 NP-Complete 問題時常出現。
+
+*   **與多項式的關係：** 對於所有常數 $a > 1$ 和 $b$，有 $\lim_{n \to \infty} \frac{n^b}{a^n} = 0$。
+    *   **工程觀點：** 這意味著**任何底數大於 1 的指數函數增長速度都快過任何多項式函數** ($n^b = o(a^n)$)。
+*   **自然底數 $e$：**
+    *   $e^x = 1 + x + \frac{x^2}{2!} + \dots$
+    *   對於所有實數 $x$，有 $e^x \ge 1+x$。
+    *   當 $|x| \le 1$ 時，$1+x \le e^x \le 1+x+x^2$。
+
+
+### 6. 對數 (Logarithms)
+
+對數是演算法分析中最“友善”的函數，常見於分治法和樹狀結構的高度分析。
+
+*   **符號約定：**
+    *   $\lg n = \log_2 n$ (以 2 為底，電腦科學中最常用)。
+    *   $\ln n = \log_e n$ (自然對數)。
+    *   $\lg^k n = (\lg n)^k$ (對數的冪)。
+    *   $\lg \lg n = \lg(\lg n)$ (兩次對數)。
+*   **性質：**
+    *   **換底公式：** $\log_b n = \frac{\log_c n}{\log_c b}$。這說明不同底數的對數僅差一個常數倍數，因此在 $O$-notation 中底數通常不重要（除非在指數上）。
+    *   **多對數有界 (Polylogarithmically bounded):** $f(n) = O(\lg^k n)$。
+    *   **增長比較：** 任何底數大於 1 的正多項式函數增長速度都快過任何多對數函數 ($ \lg^b n = o(n^a) $，對於 $a>0$)。
+
+
+### 7. 階乘 (Factorials)
+
+階乘 $n!$ 出現在排列組合問題及排序演算法的下界分析中。
+
+*   **定義：** $n! = 1 \cdot 2 \cdot 3 \cdots n$。
+*   **Stirling's Approximation (斯特靈公式)：**
+    這是一個極為重要的近似公式：
+    $$n! \approx \sqrt{2\pi n} \left(\frac{n}{e}\right)^n$$
+    它提供了 $n!$ 的緊密上下界。
+*   **對數階乘：** $\lg(n!) = \Theta(n \lg n)$。這在證明比較排序（Comparison Sort）的時間下界 $\Omega(n \lg n)$ 時非常關鍵。
+
+
+### 8. 函數迭代 (Functional Iteration)
+
+*   **定義：** $f^{(i)}(n)$ 表示將函數 $f$ 重複應用 $i$ 次。
+    *   $f^{(0)}(n) = n$
+    *   $f^{(i)}(n) = f(f^{(i-1)}(n))$
+
+
+### 9. 迭代對數函數 (The Iterated Logarithm Function)
+
+這個函數 $\lg^* n$ (讀作 "log star of n") 在進階資料結構（如 Disjoint Sets / Union-Find）的分析中出現。
+
+*   **定義：** $\lg^* n = \min \{i \ge 0 : \lg^{(i)} n \le 1\}$。
+    *   直觀來說，就是你需要按幾次“對數鍵”才能讓數值小於等於 1。
+*   **增長速度：** 增長**極度緩慢**。
+    *   $\lg^* 2 = 1$
+    *   $\lg^* 4 = 2$
+    *   $\lg^* 16 = 3$
+    *   $\lg^* 65536 = 4$
+    *   $\lg^* 2^{65536} = 5$
+*   **工程意義：** 由於 $2^{65536}$ 遠大於宇宙中的原子總數 ($10^{80}$)，在任何實際應用中，我們可以視 $\lg^* n \le 5$ 為常數，雖然從數學定義上它不是常數。
+
+
+### 10. 費氏數列 (Fibonacci Numbers)
+
+*   **定義：** $F_0 = 0, F_1 = 1, F_i = F_{i-1} + F_{i-2}$。
+*   **黃金比例 (Golden Ratio):** $\phi = \frac{1+\sqrt{5}}{2} \approx 1.618$。及其共軛數 $\hat{\phi} = \frac{1-\sqrt{5}}{2}$。
+*   **封閉形式 (Closed form):** $F_i = \frac{\phi^i - \hat{\phi}^i}{\sqrt{5}}$。
+*   **漸近行為：** $F_i$ 大致等於 $\frac{\phi^i}{\sqrt{5}}$ 四捨五入到最近的整數。這意味著費氏數列以**指數形式**增長 ($F_i \approx \Theta(\phi^i)$)。
