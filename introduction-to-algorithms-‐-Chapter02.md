@@ -52,10 +52,11 @@ Output: An index $i$ such that $x$ equals $A[i]$ or the special value NIL if $x$
 Write pseudocode for linear search, which scans through the array from beginning to end, looking for x. Using a loop invariant, prove that your algorithm is correct. Make sure that your loop invariant fulfills the three necessary properties.
 
 ```
-for i = i to A.lenght
-  if A[i] == x
-    return i
-return NIL
+LINEAR-SEARCH(A, n, x)
+    for i = 1 to n
+        if A[i] == x
+            return i
+    return NIL
 ```
 **Initialization:** 
 - 這符合我們的迴圈不變式，因為在第一輪迭代之前，最初子數組是空的，還沒有任何元素是等於 $x$。
